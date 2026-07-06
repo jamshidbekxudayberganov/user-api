@@ -4,13 +4,27 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
+use App\Component\User\UserFactory;
+use App\Entity\User;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 class UserCreateAction extends AbstractController
 {
-    public function __invoke(): void
+    public function __construct(private UserFactory $userFactory)
     {
-        print "Hello world!";
+
+    }
+
+    public function __invoke(User $user): void
+    {
+        $user = $this->userFactory->create(
+            $user->getEmail(),
+            $user->getPassword(),
+            $user->getSurname(),
+            $user->getFullname(),
+            $user->getAge()
+        );
+        print_r($user);
         exit();
     }
 }
