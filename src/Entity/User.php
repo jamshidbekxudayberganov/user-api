@@ -21,6 +21,7 @@ use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
         new Post(
             uriTemplate: '/users/my',
             controller: UserCreateAction::class,
+            validate: false,
             name: 'createUser',
         ),
         new Delete(),
